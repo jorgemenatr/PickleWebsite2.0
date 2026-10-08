@@ -65,6 +65,8 @@
 /* Standalone page: the site's own header and footer are not shown here.
    They are direct children of <body>; this page's header and footer are not. */
 :global(body):has(.page) { background: #232E0F; }
+/* The site scrolls smoothly to anchors; this page does not. */
+:global(html):has(.page) { scroll-behavior: auto; }
 :global(body):has(.page) > :global(header),
 :global(body):has(.page) > :global(footer) { display: none; }
 
@@ -426,4 +428,9 @@
   .qr { display: flex; align-items: center; gap: 16px; margin: 20px 0 0; }
   .qr img { width: 132px; height: 132px; padding: 8px; border-radius: 12px; background: #fff; }
   .qr figcaption { max-width: 16ch; font-size: 0.95rem; opacity: 0.8; }
+  /* With a QR the row holds three things. Keep the button on one line and let
+     the QR drop to its own row when they do not all fit (tablet widths). */
+  .heroCta:has(.qr) { flex-wrap: wrap; }
+  .heroCta:has(.qr) .btn, .qr, .qr figcaption { flex: none; }
+  .heroCta:has(.qr) .cake { flex: 1 1 200px; }
 }
