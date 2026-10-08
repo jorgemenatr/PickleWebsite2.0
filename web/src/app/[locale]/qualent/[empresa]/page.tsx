@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Container } from "@/components/layout";
 import {
   getProspect,
@@ -11,7 +11,9 @@ import {
   QUALENT_PROSPECTS,
   type Prospect,
 } from "@/lib/qualent-prospects";
+import { getProposal } from "@/lib/qualent-proposals";
 import { DemoThread } from "./demo-thread";
+import { ProposalPage } from "./proposal-page";
 
 type Props = { params: Promise<{ locale: string; empresa: string }> };
 
@@ -24,6 +26,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { empresa } = await params;
   const prospect = getProspect(empresa);
   if (!prospect) return {};
+
+  // Companies on the mobile-first template (see src/lib/qualent-proposals.ts).
+  const proposal = getProposal(empresa);
+  if (proposal) {
+    return {
+      title: { absolute: `Qualent para ${proposal.name}` },
+      description:
+        "Qualent atiende, califica y agenda por WhatsApp a cada candidato, en cualquier plaza y a cualquier hora.",
+      icons: {
+        icon: "/qualent/proposal/favicon.png",
+        apple: "/qualent/proposal/favicon.png",
+      },
+      // Private proposal: never index, follow, archive or preview.
+      robots: {
+        index: false,
+        follow: false,
+        noarchive: true,
+        nosnippet: true,
+        noimageindex: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noarchive: true,
+          nosnippet: true,
+          noimageindex: true,
+        },
+      },
+      other: { bingbot: "noindex, nofollow" },
+    };
+  }
 
   return {
     title: `Qualent para ${prospect.name}`,
@@ -41,6 +73,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
   };
+}
+
+export async function generateViewport({ params }: Props): Promise<Viewport> {
+  const { empresa } = await params;
+  // The standalone template runs edge to edge on a dark ground.
+  return getProposal(empresa) ? { themeColor: "#232E0F", viewportFit: "cover" } : {};
 }
 
 /** What changes when the manual work goes away. Every right-hand row is shipped behaviour. */
@@ -148,6 +186,11 @@ export default async function QualentProspectPage({ params }: Props) {
   if (!prospect) notFound();
   // These pages exist in Spanish only.
   if (locale !== "es") redirect(`/es/qualent/${empresa}`);
+
+  // Companies listed in qualent-proposals.ts get the mobile-first template,
+  // which stands alone. Everyone else keeps the page below.
+  const proposal = getProposal(empresa);
+  if (proposal) return <ProposalPage proposal={proposal} />;
 
   const { brand } = prospect;
   const waLink = buildTryItLink(prospect);
