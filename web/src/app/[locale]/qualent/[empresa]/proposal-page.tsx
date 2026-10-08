@@ -94,6 +94,17 @@ export function ProposalPage({ proposal }: { proposal: Proposal }) {
               <p className={s.cake}>
                 Sí, el QR venía en un pastel. Esto es lo que queríamos que conocieran.
               </p>
+              {proposal.whatsapp.qr ? (
+                <figure className={s.qr}>
+                  <Image
+                    src={proposal.whatsapp.qr}
+                    alt={`Código QR para abrir la conversación de ${proposal.vacancy} en WhatsApp`}
+                    width={256}
+                    height={256}
+                  />
+                  <figcaption>O escanéelo con otro teléfono.</figcaption>
+                </figure>
+              ) : null}
             </div>
 
             <ul className={`${s.facts} ${s.reveal}`} aria-label="En resumen">

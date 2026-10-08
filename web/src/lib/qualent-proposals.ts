@@ -48,6 +48,8 @@ export interface Proposal {
     message: string;
     /** Tells Qualent which vacancy to open. Sent as " [REF:ref]" after the message. */
     ref: string;
+    /** A QR code of the same link, under /public. Shown beside the button on wider screens. */
+    qr?: string;
   };
   /** The demo conversation, in order */
   conversation: ProposalMessage[];
@@ -334,6 +336,7 @@ export const QUALENT_PROPOSALS: Proposal[] = [
       message:
         "Hola, vi su anuncio para Reclutador/a Masivo - Tere Cazola y me interesa saber más.",
       ref: "reclutador-tere-cazola",
+      qr: "/qualent/proposal/qr/tere-cazola.png",
     },
     conversation: [
       {

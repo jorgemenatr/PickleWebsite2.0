@@ -419,3 +419,11 @@
   .chat { scroll-behavior: auto; }
   :global(html.qlp-js) .reveal { opacity: 1; transform: none; }
 }
+
+/* The QR of the WhatsApp link, for someone reading on a computer. A phone has the button. */
+.qr { display: none; }
+@media (min-width: 768px) {
+  .qr { display: flex; align-items: center; gap: 16px; margin: 20px 0 0; }
+  .qr img { width: 132px; height: 132px; padding: 8px; border-radius: 12px; background: #fff; }
+  .qr figcaption { max-width: 16ch; font-size: 0.95rem; opacity: 0.8; }
+}
