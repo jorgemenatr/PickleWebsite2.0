@@ -54,7 +54,8 @@ export type ContentType = "reports" | "case-studies" | "gazette";
 
 export function getContentBySlug(
   type: ContentType,
-  slug: string
+  slug: string,
+  options: { includeDrafts?: boolean } = {}
 ): ContentItem | null {
   const fullPath = path.join(contentDirectory, type, `${slug}.mdx`);
 
@@ -65,6 +66,11 @@ export function getContentBySlug(
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
   const stats = readingTime(content);
+
+  // A draft has no public URL. Unlisted items stay reachable by their link.
+  if (data.published === false && !options.includeDrafts) {
+    return null;
+  }
 
   return {
     slug,

@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && ([ -z \"$DATABASE_URL\" ] || prisma migrate deploy) && next build",
+    "build": "npm run validate && prisma generate && ([ -z \"$DATABASE_URL\" ] || prisma migrate deploy) && next build",
     "start": "next start",
     "lint": "eslint",
+    "validate": "node --require tsx/cjs scripts/validate-content.ts",
+    "test": "node --require tsx/cjs --test scripts/__tests__/*.test.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

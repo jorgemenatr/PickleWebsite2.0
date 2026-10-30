@@ -66,6 +66,12 @@ Open [http://localhost:3000](http://localhost:3000)
 └── /types                  # TypeScript types
 ```
 
+## Publishing safely
+
+- Change the site by pull request only. [CLAUDE.md](./CLAUDE.md) holds the rules for agents and for the Daily Llama.
+- Every pull request runs lint, type check, content validation, tests and a build ([check.yml](./.github/workflows/check.yml)). Run the content check yourself with `cd web && npm run validate`.
+- A story with `published: false` stays in the repo and is not shown on the site.
+
 ## Documentation
 
 - [Implementation Plan](./PLAN.md)
