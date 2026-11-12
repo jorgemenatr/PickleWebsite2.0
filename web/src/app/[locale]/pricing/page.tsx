@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { Section, SectionHead } from "@/components/layout";
 import { Eyebrow } from "@/components/brand";
 import { CTA } from "@/components/page";
+import { Link } from "@/i18n/navigation";
 import { CostWorksheet } from "./cost-worksheet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -31,6 +32,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           sub={t("heroSub")}
         />
         <CostWorksheet />
+        <p className="mt-6 text-center">
+          <Link href="/learn/tools/problem-cost" className="underline underline-offset-4">
+            {t("problemCostLink")}
+          </Link>
+        </p>
       </Section>
 
       <Section tone="subtle">

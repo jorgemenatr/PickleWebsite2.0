@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Target,
   Scale,
+  Calculator,
   CheckCircle,
   Sparkles,
   MessageSquare,
@@ -71,6 +72,20 @@ export default async function ToolsPage({
         t("buildVsBuyFeature4"),
       ],
       color: "bg-purple-500/10 text-purple-600",
+    },
+    {
+      title: t("problemCostTitle"),
+      description: t("problemCostDescription"),
+      href: "/learn/tools/problem-cost" as const,
+      icon: Calculator,
+      features: [
+        t("problemCostFeature1"),
+        t("problemCostFeature2"),
+        t("problemCostFeature3"),
+        t("problemCostFeature4"),
+      ],
+      color: "bg-green-500/10 text-green-600",
+      button: t("problemCostButton"),
     },
   ];
 
@@ -145,7 +160,7 @@ export default async function ToolsPage({
                   </ul>
                   <Button className="mt-6 w-full" asChild>
                     <Link href={tool.href}>
-                      {t("startAssessmentButton")} <ArrowRight className="ml-2 h-4 w-4" />
+                      {"button" in tool ? tool.button : t("startAssessmentButton")} <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                 </CardContent>
