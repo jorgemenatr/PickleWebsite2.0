@@ -6,7 +6,6 @@ applications:
           commands:
             - nvm use 20
             - npm ci
-            - npx prisma generate
         build:
           commands:
             - npm run build

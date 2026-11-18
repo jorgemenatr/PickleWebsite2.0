@@ -39,13 +39,7 @@ export default async function PrivacyPage({
           <p>{t("infoProvideDescription")}</p>
           <ul>
             <li>
-              <strong>{t("accountInfoLabel")}</strong> {t("accountInfoDescription")}
-            </li>
-            <li>
               <strong>{t("contactInfoLabel")}</strong> {t("contactInfoDescription")}
-            </li>
-            <li>
-              <strong>{t("userContentLabel")}</strong> {t("userContentDescription")}
             </li>
           </ul>
 
@@ -63,29 +57,10 @@ export default async function PrivacyPage({
           <p>{t("howWeUseDescription")}</p>
           <ul>
             <li>{t("howWeUse1")}</li>
-            <li>{t("howWeUse2")}</li>
             <li>{t("howWeUse3")}</li>
             <li>{t("howWeUse4")}</li>
             <li>{t("howWeUse5")}</li>
             <li>{t("howWeUse6")}</li>
-          </ul>
-
-          <h2>{t("googleOAuthHeading")}</h2>
-          <p>{t("googleOAuthDescription")}</p>
-          <ul>
-            <li>{t("googleOAuth1")}</li>
-            <li>{t("googleOAuth2")}</li>
-            <li>{t("googleOAuth3")}</li>
-            <li>
-              {t("googleOAuth4")}{" "}
-              <a
-                href="https://myaccount.google.com/permissions"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("googleOAuth4Link")}
-              </a>
-            </li>
           </ul>
 
           <h2>{t("sharingHeading")}</h2>

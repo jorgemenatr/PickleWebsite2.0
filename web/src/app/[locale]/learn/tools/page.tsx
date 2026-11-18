@@ -7,10 +7,6 @@ import {
   Calculator,
   CheckCircle,
   Sparkles,
-  MessageSquare,
-  Headphones,
-  ClipboardList,
-  Send,
 } from "lucide-react";
 import { Container } from "@/components/layout";
 import { Button } from "@/components/ui/button";
@@ -99,10 +95,6 @@ export default async function ToolsPage({
       description: t("benefitAlignmentDescription"),
     },
     {
-      title: t("benefitSaveTitle"),
-      description: t("benefitSaveDescription"),
-    },
-    {
       title: t("benefitExportTitle"),
       description: t("benefitExportDescription"),
     },
@@ -170,90 +162,6 @@ export default async function ToolsPage({
         </Container>
       </section>
 
-      {/* Additional Tools */}
-      <section className="border-t border-border bg-muted/30 py-16 md:py-20">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center mb-10">
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-              {t("moreWaysHeading")}
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              {t("moreWaysDescription")}
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="group hover:border-primary/50 transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mb-3">
-                  <MessageSquare className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-medium">{t("askAnythingTitle")}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("askAnythingDescription")}
-                </p>
-                <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-                  <Link href="/thunkbox/ask">
-                    {t("askAnythingButton")} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:border-primary/50 transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mb-3">
-                  <Headphones className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-medium">{t("audioLibraryTitle")}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("audioLibraryDescription")}
-                </p>
-                <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-                  <Link href="/thunkbox/audio">
-                    {t("audioLibraryButton")} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:border-primary/50 transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mb-3">
-                  <ClipboardList className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-medium">{t("worksheetTitle")}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("worksheetDescription")}
-                </p>
-                <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-                  <Link href="/thunkbox/worksheet">
-                    {t("worksheetButton")} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:border-primary/50 transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mb-3">
-                  <Send className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-medium">{t("submitRequestTitle")}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("submitRequestDescription")}
-                </p>
-                <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-                  <Link href="/thunkbox/request">
-                    {t("submitRequestButton")} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </Container>
-      </section>
-
       {/* Benefits */}
       <section className="border-t border-border bg-muted/50 py-16 md:py-20">
         <Container>
@@ -266,7 +174,7 @@ export default async function ToolsPage({
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((benefit) => (
               <div
                 key={benefit.title}

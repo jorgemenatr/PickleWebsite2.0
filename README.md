@@ -4,66 +4,36 @@ Marketing website for PickleLlama - AI/automation consulting for mid-market comp
 
 ## Tech Stack
 
-- **Framework:** Next.js 15.5 (App Router)
-- **Hosting:** AWS Amplify
-- **Database:** AWS RDS PostgreSQL
-- **Auth:** AWS Cognito (Google SSO)
-- **Storage:** Amazon S3
-- **Email:** AWS SES
-- **RAG:** Gemini File Search + Claude
+- **Framework:** Next.js 15 (App Router), React, TypeScript
+- **Content:** MDX files in `web/content/`, checked by `npm run validate`
+- **Hosting:** AWS Amplify (ca-central-1), built from `main`
 - **Styling:** Tailwind CSS + shadcn/ui
+- **Package manager:** npm, Node 20 (as `amplify.yml` uses)
 
-## Getting Started
+There is no database, sign-in or back end: every page is content or a tool that runs in the browser. `terraform/` no longer matches the live site and must not be applied (see [CLAUDE.md](./CLAUDE.md)).
 
-### Prerequisites
-
-- Node.js 20+
-- pnpm
-- AWS CLI configured
-- Terraform 1.0+
-
-### Infrastructure Setup
+## Local Development
 
 ```bash
-cd terraform
-terraform init
-terraform plan -var-file="terraform.tfvars"
-terraform apply -var-file="terraform.tfvars"
+cd web
+npm ci --include=dev
+npm run dev
 ```
 
-### Local Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Set up environment variables
-cp .env.example .env.local
-# Edit .env.local with values from Terraform outputs
-
-# Run database migrations
-pnpm prisma migrate dev
-
-# Start development server
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000). No environment variables are needed.
 
 ## Project Structure
 
 ```
-/picklellama-website
-├── /app                    # Next.js App Router
-├── /components             # React components
-├── /content                # MDX content (reports, case studies)
-├── /lib                    # Utilities and services
-├── /prisma                 # Database schema and migrations
-├── /public                 # Static assets
-├── /scripts                # Setup and utility scripts
-├── /styles                 # Global styles
-├── /terraform              # Infrastructure as code
-└── /types                  # TypeScript types
+/web
+├── /src/app        # Next.js App Router pages
+├── /src/components # React components
+├── /src/lib        # Utilities
+├── /content        # MDX content (Daily Llama, case studies, reports)
+├── /messages       # English and Spanish text
+├── /public         # Static assets
+└── /scripts        # Content validation and tests
+/terraform          # Old infrastructure code, do not apply
 ```
 
 ## Publishing safely
@@ -80,8 +50,4 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Deployment
 
-Deployments are handled automatically via AWS Amplify:
-
-- `main` branch → Production
-- `develop` branch → Staging
-- Pull requests → Preview environments
+Amplify builds and publishes every push to `main` within minutes (`amplify.yml`). There is no staging branch and there are no preview environments; every change goes by pull request and `check.yml` must be green.

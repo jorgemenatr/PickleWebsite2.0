@@ -18,7 +18,6 @@ export async function Footer() {
       { name: t("resourcesPricing"), href: "/pricing" },
       { name: t("resourcesOpinions"), href: "/controversial-opinions" },
       { name: t("resourcesProof"), href: "/proof" },
-      { name: t("resourcesThunkBox"), href: "/thunkbox" },
     ],
     company: [
       { name: t("companyAbout"), href: "/about" },

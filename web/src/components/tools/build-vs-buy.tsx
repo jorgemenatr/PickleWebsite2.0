@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { useRouter } from "@/i18n/navigation";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Save, Download, Plus, Trash2, Building2, ShoppingCart, Layers } from "lucide-react";
+import { Download, Plus, Trash2, Building2, ShoppingCart, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,22 +15,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAuth } from "@/lib/auth";
 
 interface Factor {
   id: string;
@@ -47,11 +35,6 @@ interface Capability {
   description: string;
   answers: Record<string, string>;
   notes: string;
-}
-
-interface BuildVsBuyData {
-  capabilities: Capability[];
-  lastUpdated: string;
 }
 
 type Recommendation = "build" | "buy" | "hybrid" | "evaluate";
@@ -157,9 +140,6 @@ export function BuildVsBuyAssessment() {
         };
     }
   }
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const { isAuthenticated, cognitoId } = useAuth();
 
   const [capabilities, setCapabilities] = useState<Capability[]>([
     {
@@ -170,42 +150,6 @@ export function BuildVsBuyAssessment() {
       notes: "",
     },
   ]);
-  const [saveDialogOpen, setSaveDialogOpen] = useState(false);
-  const [saveName, setSaveName] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [loadedSaveId, setLoadedSaveId] = useState<string | null>(null);
-
-  const loadSavedAssessment = useCallback(async (saveId: string) => {
-    if (!cognitoId) return;
-
-    setIsLoading(true);
-    try {
-      const response = await fetch(`/api/tools/${saveId}`, {
-        headers: { "x-cognito-id": cognitoId },
-      });
-      const data = await response.json();
-
-      if (data.success && data.save.data) {
-        const savedData = data.save.data as BuildVsBuyData;
-        setCapabilities(savedData.capabilities);
-        setSaveName(data.save.name);
-        setLoadedSaveId(saveId);
-      }
-    } catch (err) {
-      console.error("Failed to load saved assessment:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [cognitoId]);
-
-  useEffect(() => {
-    const loadId = searchParams.get("load");
-    if (loadId && isAuthenticated && cognitoId) {
-      loadSavedAssessment(loadId);
-    }
-  }, [searchParams, isAuthenticated, cognitoId, loadSavedAssessment]);
-
   const addCapability = () => {
     setCapabilities((prev) => [
       ...prev,
@@ -258,44 +202,6 @@ export function BuildVsBuyAssessment() {
     return { build, buy };
   };
 
-  const handleSave = async () => {
-    if (!cognitoId || !saveName.trim()) return;
-
-    setIsSaving(true);
-    try {
-      const saveData: BuildVsBuyData = {
-        capabilities,
-        lastUpdated: new Date().toISOString(),
-      };
-
-      const url = loadedSaveId ? `/api/tools/${loadedSaveId}` : "/api/tools";
-      const method = loadedSaveId ? "PUT" : "POST";
-
-      const response = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cognitoId,
-          toolType: "build_vs_buy",
-          name: saveName,
-          data: saveData,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setLoadedSaveId(data.save.id);
-        setSaveDialogOpen(false);
-        router.replace(`/learn/tools/build-vs-buy?load=${data.save.id}`, { scroll: false });
-      }
-    } catch (err) {
-      console.error("Failed to save assessment:", err);
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
   const exportToCsv = () => {
     const headers = ["Capability", "Description", ...FACTORS.map((f) => f.name), "Build Score", "Buy Score", "Recommendation"];
     const rows = capabilities.map((c) => {
@@ -325,14 +231,6 @@ export function BuildVsBuyAssessment() {
     URL.revokeObjectURL(url);
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-8">
       {/* Actions Bar */}
@@ -346,45 +244,6 @@ export function BuildVsBuyAssessment() {
             <Download className="mr-2 h-4 w-4" />
             {t("exportCsvButton")}
           </Button>
-          {isAuthenticated ? (
-            <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
-              <DialogTrigger asChild>
-                <Button size="sm">
-                  <Save className="mr-2 h-4 w-4" />
-                  {loadedSaveId ? t("updateAssessmentTitle") : t("saveAssessmentTitle")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>{loadedSaveId ? t("updateAssessmentTitle") : t("saveAssessmentTitle")}</DialogTitle>
-                  <DialogDescription>
-                    {t("saveDialogDescription")}
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="py-4">
-                  <Label htmlFor="save-name">{t("nameLabel")}</Label>
-                  <Input
-                    id="save-name"
-                    value={saveName}
-                    onChange={(e) => setSaveName(e.target.value)}
-                    placeholder={t("namePlaceholder")}
-                  />
-                </div>
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => setSaveDialogOpen(false)}>
-                    {t("cancelButton")}
-                  </Button>
-                  <Button onClick={handleSave} disabled={isSaving || !saveName.trim()}>
-                    {isSaving ? t("savingButton") : t("saveButton")}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          ) : (
-            <Button size="sm" variant="outline" onClick={() => router.push("/login")}>
-              {t("signInToSaveButton")}
-            </Button>
-          )}
         </div>
       </div>
 
