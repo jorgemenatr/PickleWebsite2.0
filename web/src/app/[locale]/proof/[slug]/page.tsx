@@ -49,6 +49,11 @@ export async function generateMetadata({
       type: "article",
       publishedTime: caseStudy.meta.date,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: caseStudy.meta.title,
+      description: caseStudy.meta.description,
+    },
   };
 }
 

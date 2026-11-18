@@ -42,6 +42,11 @@ export async function generateMetadata({
       publishedTime: report.meta.date,
       authors: report.meta.author ? [report.meta.author] : undefined,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: report.meta.title,
+      description: report.meta.description,
+    },
   };
 }
 
