@@ -51,11 +51,6 @@ export default async function ProblemCostPage({
           <div className="mx-auto max-w-2xl space-y-8">
             <div>
               <h2 className="text-xl font-bold">{t("priceHeading")}</h2>
-              {/* TODO(T-6651): John's two sentences are not built yet. Add
-                  "We agree that one number with you before anything is built,
-                  and it is the number: scope moves, the price does not." and
-                  "When a problem is hard to measure, we agree how to measure
-                  it first." once he confirms them (Growth sitting 12 Nov). */}
               <p className="mt-2 text-muted-foreground">{t("priceBody")}</p>
             </div>
             <div>

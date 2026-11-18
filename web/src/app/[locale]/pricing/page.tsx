@@ -74,6 +74,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
       </Section>
 
+      {/* What happens after launch */}
+      <Section tone="subtle">
+        <div className="mx-auto grid max-w-[720px] gap-4">
+          <h2 className="pl-h2">{t("afterLaunchTitle")}</h2>
+          <p className="pl-lede text-ink-muted">{t("afterLaunchBody1")}</p>
+          <p className="pl-lede text-ink-muted">{t("afterLaunchBody2")}</p>
+        </div>
+      </Section>
+
       <CTA
         tone="plain"
         title={t("ctaHeadline")}
