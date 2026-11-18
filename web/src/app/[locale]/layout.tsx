@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Header, Footer } from "@/components/layout";
 import { Providers } from "@/components/providers";
+import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
 type Props = {
@@ -24,6 +25,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("defaultTitle"),
       template: "%s | PickleLlama",
@@ -40,7 +42,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: locale === "es" ? "es_ES" : "en_US",
-      url: "https://picklellama.studio",
+      url: SITE_URL,
       siteName: "PickleLlama",
       title: t("defaultTitle"),
       description: t("defaultDescription"),

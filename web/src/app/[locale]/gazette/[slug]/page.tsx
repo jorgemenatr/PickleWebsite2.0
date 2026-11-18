@@ -25,6 +25,7 @@ import {
   editionDate,
   CAST,
 } from "@/lib/gazette";
+import { SITE_URL } from "@/lib/seo";
 import { Share } from "./share";
 
 export function generateStaticParams() {
@@ -42,9 +43,25 @@ export async function generateMetadata({
   const story = getStory(slug);
   if (!story) return {};
   const t = await getTranslations({ locale, namespace: "Gazette" });
+  const title = `${story.meta.title} | ${t("nameplate")}`;
+  const published = new Date(story.meta.date);
   return {
-    title: `${story.meta.title} | ${t("nameplate")}`,
+    title,
     description: story.meta.description,
+    openGraph: {
+      type: "article",
+      title,
+      description: story.meta.description,
+      url: `${SITE_URL}/${locale}/gazette/${slug}`,
+      ...(Number.isNaN(published.getTime())
+        ? {}
+        : { publishedTime: published.toISOString() }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: story.meta.description,
+    },
   };
 }
 
