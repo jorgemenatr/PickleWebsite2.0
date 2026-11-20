@@ -25,6 +25,13 @@ set_exists() { aws sesv2 get-configuration-set --configuration-set-name "$SET" >
 pool_id() { aws cognito-idp list-user-pools --max-results 60 --query "UserPools[?Name=='$POOL_NAME'].Id | [0]" --output text; }
 # Runs a read; a missing setting is stored as null.
 or_null() { "$@" 2>/dev/null || echo null; }
+# Runs a delete. A piece that is already gone (NotFoundException) is skipped; any other error stops the script.
+skip_if_gone() {
+  local err
+  if err=$("$@" 2>&1); then return 0; fi
+  if printf '%s' "$err" | grep -q 'NotFoundException'; then echo "  already gone, skipping"; return 0; fi
+  printf '%s\n' "$err" >&2; return 1
+}
 put() { aws s3 cp "$T/$1" "s3://$ARC/$2" --only-show-errors; }
 
 echo "== What exists now"
@@ -97,10 +104,10 @@ echo "== Retire"
 if set_exists; then
   for d in $(aws sesv2 get-configuration-set-event-destinations --configuration-set-name "$SET" --query 'EventDestinations[].Name' --output text); do
     echo "Deleting event destination $d"
-    aws sesv2 delete-configuration-set-event-destination --configuration-set-name "$SET" --event-destination-name "$d"
+    skip_if_gone aws sesv2 delete-configuration-set-event-destination --configuration-set-name "$SET" --event-destination-name "$d"
   done
   echo "Deleting SES configuration set $SET"
-  aws sesv2 delete-configuration-set --configuration-set-name "$SET"
+  skip_if_gone aws sesv2 delete-configuration-set --configuration-set-name "$SET"
 fi
 if bucket_exists "$SRC"; then
   echo "Emptying $SRC (all versions)"

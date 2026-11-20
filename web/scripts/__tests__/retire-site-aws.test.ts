@@ -18,6 +18,10 @@ const S = process.env.STUB_STATE;
 const a = process.argv.slice(2);
 fs.appendFileSync(S + ".log", a.join(" ") + "\n");
 if (process.env.FAIL_ON && a.join(" ").startsWith(process.env.FAIL_ON)) process.exit(1);
+if (process.env.NOT_FOUND_ON && a.join(" ").startsWith(process.env.NOT_FOUND_ON)) {
+  process.stderr.write("An error occurred (NotFoundException) when calling the operation: not found\n");
+  process.exit(254);
+}
 const st = JSON.parse(fs.readFileSync(S, "utf8"));
 const save = () => fs.writeFileSync(S, JSON.stringify(st));
 const opt = (n) => { const i = a.indexOf("--" + n); return i < 0 ? undefined : a[i + 1]; };
@@ -62,7 +66,7 @@ if (svc === "s3api") {
 if (svc === "sesv2") {
   if (cmd === "list-email-identities") out("picklellama.studio hello@picklellama.studio");
   if (cmd === "get-configuration-set") (st.sesSet ? out({ ReputationOptions: { ReputationMetricsEnabled: true }, SendingOptions: { SendingEnabled: true }, DeliveryOptions: { TlsPolicy: "REQUIRE" } }) : fail());
-  if (cmd === "get-configuration-set-event-destinations") out(a.includes("--query") ? "" : { EventDestinations: [] });
+  if (cmd === "get-configuration-set-event-destinations") out(a.includes("--query") ? (st.dests || []).join(" ") : { EventDestinations: [] });
   if (cmd === "delete-configuration-set") { st.sesSet = false; save(); out(""); }
   if (cmd === "create-configuration-set") { st.sesSet = true; save(); out(""); }
 }
@@ -172,6 +176,25 @@ test("a retire that stopped half way is finished by running it again", () => {
   const s = w.read();
   assert.equal(s.buckets["picklellama-content"], undefined);
   assert.equal(s.pool, false);
+});
+
+test("an event destination or set that is already gone is skipped, and the retire finishes", () => {
+  for (const missing of ["sesv2 delete-configuration-set-event-destination", "sesv2 delete-configuration-set "]) {
+    const w = fresh({ dests: ["to-sns"] });
+    const r = w.run(RETIRE, { NOT_FOUND_ON: missing });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /already gone/);
+    const s = w.read();
+    assert.equal(s.buckets["picklellama-content"], undefined);
+    assert.equal(s.pool, false);
+  }
+});
+
+test("any other failure deleting an event destination still stops the script", () => {
+  const w = fresh({ dests: ["to-sns"] });
+  const r = w.run(RETIRE, { FAIL_ON: "sesv2 delete-configuration-set-event-destination" });
+  assert.notEqual(r.status, 0);
+  assert.ok(w.read().buckets["picklellama-content"]);
 });
 
 test("the undo rebuilds all three, and running it twice changes nothing more", () => {
