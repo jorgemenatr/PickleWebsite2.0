@@ -8,7 +8,7 @@ Marketing website for PickleLlama - AI/automation consulting for mid-market comp
 - **Content:** MDX files in `web/content/`, checked by `npm run validate`
 - **Hosting:** AWS Amplify (ca-central-1), built from `main`
 - **Styling:** Tailwind CSS + shadcn/ui
-- **Package manager:** npm, Node 20 (as `amplify.yml` uses)
+- **Package manager:** npm, Node 22 (as `amplify.yml` uses)
 
 There is no database, sign-in or back end: every page is content or a tool that runs in the browser. `terraform/` no longer matches the live site and must not be applied (see [CLAUDE.md](./CLAUDE.md)).
 

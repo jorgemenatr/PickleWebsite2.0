@@ -4,7 +4,7 @@
 - **Change the site only by pull request.** Never push to `main`. A push to `main` is a release: Amplify builds and publishes it within minutes.
 - **Never run Terraform** (`terraform/`). It no longer matches the live site and would try to recreate the database that was removed on purpose.
 - **Region is ca-central-1**, not the studio default.
-- **npm and Node 20**, as `amplify.yml` uses them (`nvm use 20`, `npm ci`, `npm run build`; the app is in `web/`, with `package-lock.json`). Do not add another package manager's lockfile.
+- **npm and Node 22**, as `amplify.yml` uses them (`nvm use 22`, `npm ci`, `npm run build`; the app is in `web/`, with `package-lock.json`). Do not add another package manager's lockfile.
 
 ## Before you open a pull request
 Run from `web/`: `npm run lint`, `npx tsc --noEmit`, `npm run validate`, `npm test`, `npm run build`. The same steps run on every pull request in `.github/workflows/check.yml`; a red check means do not merge.
