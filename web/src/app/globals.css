@@ -67,17 +67,17 @@
   --shadow-color: 35 40 25;
 
   /* ---- Type ---- */
-  --text-display: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  --leading-tight: 1.02;
+  --text-display: clamp(2.5rem, 1.3rem + 3.9vw, 4.9rem);
+  --leading-tight: 0.98;
   --leading-snug: 1.15;
-  --tracking-tight: -0.03em;
+  --tracking-tight: -0.032em;
   --tracking-snug: -0.015em;
   --tracking-caps: 0.06em;
 
-  --type-display: 700 var(--text-display) / var(--leading-tight) var(--font-source-sans, sans-serif);
-  --type-h1: 700 3.25rem / var(--leading-snug) var(--font-source-sans, sans-serif);
-  --type-h2: 700 2rem / var(--leading-snug) var(--font-source-sans, sans-serif);
-  --type-h3: 600 1.25rem / 1.3 var(--font-source-sans, sans-serif);
+  --type-display: 700 var(--text-display) / var(--leading-tight) var(--font-bricolage, var(--font-source-sans, sans-serif));
+  --type-h1: 800 3.25rem / var(--leading-snug) var(--font-bricolage, sans-serif);
+  --type-h2: 800 2rem / var(--leading-snug) var(--font-bricolage, sans-serif);
+  --type-h3: 700 1.3rem / 1.25 var(--font-bricolage, sans-serif);
   --type-lede: 400 1.25rem / 1.65 var(--font-source-sans, sans-serif);
   --type-body: 400 1rem / 1.5 var(--font-source-sans, sans-serif);
   --type-small: 400 0.875rem / 1.5 var(--font-source-sans, sans-serif);
@@ -267,6 +267,7 @@
   --color-news-halftone: var(--news-halftone);
 
   --font-sans: var(--font-source-sans);
+  --font-display: var(--font-bricolage);
   --font-condensed: var(--font-oswald);
   --font-mono: var(--font-plex-mono);
   --font-news: var(--font-archivo);
@@ -285,6 +286,11 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-bricolage), var(--font-source-sans), sans-serif;
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -322,17 +328,19 @@
 
   /* Headline sizes */
   .pl-display {
+    font-family: var(--font-bricolage), sans-serif;
     font-size: var(--text-display);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-tight);
-    font-weight: 700;
+    font-weight: 800;
     text-wrap: balance;
   }
   .pl-h2 {
-    font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2rem);
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-snug);
-    font-weight: 700;
+    font-family: var(--font-bricolage), sans-serif;
+    font-size: clamp(2rem, 1.1rem + 2.8vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 800;
     text-wrap: balance;
   }
   .pl-h3 {
@@ -512,6 +520,60 @@
   .pl-rise {
     animation: pl-rise 520ms var(--ease-out) both;
   }
+
+  /* ---- Redesign layer ---- */
+  .pl-marquee {
+    display: flex;
+    width: max-content;
+    animation: pl-marquee 42s linear infinite;
+  }
+  .pl-marquee:hover {
+    animation-play-state: paused;
+  }
+  @keyframes pl-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .pl-marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .pl-sheet-cell {
+    border-right: 1px solid var(--pl-grey-300);
+    border-bottom: 1px solid var(--pl-grey-300);
+    padding: 5px 8px;
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 11px;
+    color: var(--pl-ink-600);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .pl-sheet-head {
+    background: var(--pl-paper-200);
+    color: var(--pl-ink-400);
+    text-align: center;
+  }
+  .pl-sheet-err {
+    background: var(--pl-coral-100);
+    color: var(--pl-coral-700);
+    font-weight: 500;
+  }
+  .pl-float {
+    animation: pl-float 7s ease-in-out infinite;
+  }
+  @keyframes pl-float {
+    50% {
+      transform: translateY(-8px) rotate(var(--r, 0deg));
+    }
+  }
+  .pl-row-hover {
+    transition: background-color var(--dur-base) var(--ease-out), padding var(--dur-base) var(--ease-out);
+  }
+  .pl-row-hover:hover {
+    background: var(--pl-lime-100);
+    padding-inline: 20px;
+  }
   .pl-rule-dashed {
     border-top: var(--rule-dashed);
   }
@@ -637,6 +699,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pl-marquee,
+  .pl-float {
+    animation: none;
+  }
   .pl-rise {
     animation: none;
   }

@@ -1,4 +1,4 @@
-import { Source_Sans_3, Oswald, IBM_Plex_Mono, Archivo } from "next/font/google";
+import { Source_Sans_3, Oswald, IBM_Plex_Mono, Archivo, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -9,6 +9,15 @@ const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "600", "700", "900"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+/* Display face for headlines: Bricolage Grotesque. Friendly, a little quirky,
+   built for screens. Body copy stays in Source Sans 3. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
@@ -50,7 +59,7 @@ export default function RootLayout({
     <html
       suppressHydrationWarning
       style={{ colorScheme: "light" }}
-      className={`${sourceSans.variable} ${oswald.variable} ${plexMono.variable} ${archivo.variable}`}
+      className={`${sourceSans.variable} ${oswald.variable} ${plexMono.variable} ${archivo.variable} ${bricolage.variable}`}
     >
       <head>
         <Script
