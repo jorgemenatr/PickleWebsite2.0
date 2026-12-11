@@ -4,8 +4,9 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
-  // Required for Next.js SSR on Amplify
-  output: "standalone",
+  // Required for Next.js SSR on Amplify. Netlify's own Next.js runtime breaks
+  // with it (every route answers 404), and Netlify sets NETLIFY=true in builds.
+  output: process.env.NETLIFY ? undefined : "standalone",
 
   // Thunk Box was removed; its old addresses go to the booking page.
   async redirects() {
