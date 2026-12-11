@@ -61,7 +61,7 @@ export default async function ProofPage({
             return (
               <article
                 key={study.slug}
-                className="flex flex-col gap-3.5 rounded-xl border border-border bg-white p-6"
+                className="flex flex-col gap-3.5 pl-card p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <Eyebrow tone="muted">

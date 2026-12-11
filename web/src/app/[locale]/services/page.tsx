@@ -108,7 +108,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           </p>
           <div className="grid gap-4 md:grid-cols-2">
             {reasons.map((r) => (
-              <div key={r.title} className="rounded-xl border border-border bg-white p-6">
+              <div key={r.title} className="pl-card p-6">
                 <h3 className="pl-h3">{r.title}</h3>
                 <p className="mt-2 text-[15px] leading-normal text-ink-muted">{r.text}</p>
               </div>
@@ -140,7 +140,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           <Eyebrow>{t("section3LookForTitle")}</Eyebrow>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {lookFor.map((item) => (
-              <div key={item.title} className="rounded-xl bg-lime-soft p-6">
+              <div key={item.title} className="pl-card-lime p-6">
                 <h3 className="pl-h3">{item.title}</h3>
                 <p className="mt-2 text-[15px] leading-normal text-ink-muted">{item.text}</p>
               </div>

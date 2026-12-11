@@ -45,7 +45,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           {benefits.map((b) => (
             <div
               key={b.title}
-              className="flex flex-col gap-3 rounded-xl border border-border bg-white p-6"
+              className="flex flex-col gap-3 pl-card p-6"
             >
               <h3 className="pl-h3">{b.title}</h3>
               <p className="text-[15px] leading-normal text-ink-muted">{b.description}</p>

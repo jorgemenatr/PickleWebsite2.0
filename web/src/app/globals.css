@@ -368,6 +368,150 @@
     justify-content: space-between;
     gap: 12px;
   }
+
+  /* ---- Depth layer: tactile, printed-label feel (no gradients, no blur) ----
+     Cards sit on a hard, warm offset shadow like a stamped sticker and lift
+     toward the cursor. Same palette, same type. */
+  .pl-card {
+    background: var(--pl-white);
+    border: 1.5px solid var(--pl-grey-300);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 rgb(var(--shadow-color) / 0.1);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  .pl-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--pl-pickle-500);
+    box-shadow: 5px 5px 0 rgb(var(--shadow-color) / 0.18);
+  }
+  .pl-card-lime {
+    background: var(--pl-lime-100);
+    border: 1.5px solid var(--pl-lime-300);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 rgb(var(--shadow-color) / 0.1);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  .pl-card-lime:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 rgb(var(--shadow-color) / 0.18);
+  }
+
+  /* Dot grid: graph paper for an engineer's desk. Fades out at the edges. */
+  .pl-dots {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      var(--pl-grey-500) 1px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+  .pl-dots-fade {
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000 30%, transparent 100%);
+  }
+  .pl-dots-faint {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(var(--shadow-color) / 0.13) 1px,
+      transparent 1.5px
+    );
+    background-size: 20px 20px;
+  }
+  /* Diagonal hatching for the one loud band. */
+  .pl-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(75 94 51 / 0.07) 0 2px,
+      transparent 2px 14px
+    );
+  }
+
+  /* Highlighter swipe under the two key phrases in a headline. */
+  .pl-marker {
+    background-image: linear-gradient(var(--pl-lime-300), var(--pl-lime-300));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.32em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.06em;
+  }
+
+  /* The diagnosis ticket: a small, honest piece of "software" in the hero. */
+  .pl-ticket {
+    border: 1.5px solid var(--pl-ink-800);
+    border-radius: 14px;
+    background: var(--pl-white);
+    box-shadow: 5px 5px 0 var(--pl-pickle-600);
+    text-align: left;
+    overflow: hidden;
+  }
+  .pl-ticket-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: var(--pl-paper-200);
+    border-bottom: 1.5px solid var(--pl-ink-800);
+    font: var(--type-eyebrow);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--pl-ink-600);
+  }
+  .pl-ticket-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pl-ink-400);
+  }
+  .pl-ticket-row {
+    display: grid;
+    grid-template-columns: 9.75rem 1fr;
+    gap: 12px;
+    padding: 10px 16px;
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 0.875rem;
+    border-bottom: 1px dashed var(--pl-grey-300);
+  }
+  @media (max-width: 480px) {
+    .pl-ticket-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+  .pl-ticket-row:last-child {
+    border-bottom: 0;
+  }
+  .pl-ticket-row dt {
+    color: var(--pl-ink-400);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .pl-ticket-row dd {
+    color: var(--pl-ink-800);
+  }
+
+  /* Page-load rise: one gentle stagger in the hero, nothing bounces. */
+  @keyframes pl-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .pl-rise {
+    animation: pl-rise 520ms var(--ease-out) both;
+  }
   .pl-rule-dashed {
     border-top: var(--rule-dashed);
   }
@@ -493,6 +637,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pl-rise {
+    animation: none;
+  }
+  .pl-card:hover,
+  .pl-card-lime:hover {
+    transform: none;
+  }
   html {
     scroll-behavior: auto;
   }

@@ -180,7 +180,7 @@ export function Callout({
         "grid gap-3 p-7",
         tone === "label"
           ? "rounded-2xl border-[1.5px] border-rule-strong bg-white"
-          : "rounded-xl bg-lime-soft",
+          : "pl-card-lime",
         className
       )}
     >

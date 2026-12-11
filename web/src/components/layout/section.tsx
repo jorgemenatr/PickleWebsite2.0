@@ -5,9 +5,9 @@ type Tone = "default" | "subtle" | "soft" | "loud" | "inverse" | "brand";
 
 const tones: Record<Tone, string> = {
   default: "bg-paper text-ink",
-  subtle: "bg-paper-deep text-ink",
+  subtle: "bg-paper-deep pl-dots-faint text-ink",
   soft: "bg-lime-soft text-ink",
-  loud: "bg-lime-loud text-pickle-deep",
+  loud: "bg-lime-loud pl-hatch text-pickle-deep",
   inverse: "bg-ink text-paper",
   brand: "bg-pickle text-white",
 };

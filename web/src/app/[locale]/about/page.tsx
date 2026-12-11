@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <H2 eyebrow={t("howWeWorkEyebrow")}>{t("howWeWorkTitle")}</H2>
         <div className="grid gap-4 md:grid-cols-2">
           {values.map((v) => (
-            <div key={v.title} className="rounded-xl border border-border bg-white p-6">
+            <div key={v.title} className="pl-card p-6">
               <h3 className="pl-h3">{v.title}</h3>
               <p className="mt-2 text-[15px] leading-normal text-ink-muted">{v.text}</p>
             </div>

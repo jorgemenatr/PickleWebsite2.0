@@ -53,19 +53,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border py-[clamp(64px,10vw,128px)]">
+      <section className="relative overflow-hidden border-b border-border py-[clamp(64px,10vw,120px)]">
+        <div aria-hidden className="pl-dots pl-dots-fade pointer-events-none absolute inset-0 opacity-60" />
         <MascotWatermark />
         <div className="pl-container relative grid justify-items-center gap-7 text-center">
-          <Eyebrow>{t("heroEyebrow")}</Eyebrow>
-          <h1 className="pl-display max-w-[900px]">
+          <div className="pl-rise">
+            <Eyebrow>{t("heroEyebrow")}</Eyebrow>
+          </div>
+          <h1 className="pl-display pl-rise max-w-[900px]" style={{ animationDelay: "60ms" }}>
             {t("heroLine1")}{" "}
-            <span className="text-pickle">{t("heroProblems")} {t("heroLine2")}</span>{" "}
+            <span className="pl-marker text-pickle">{t("heroProblems")} {t("heroLine2")}</span>{" "}
             {t("heroLine3")}{" "}
-            <span className="text-pickle">{t("heroCheaperToFix")}</span>{" "}
+            <span className="pl-marker text-pickle">{t("heroCheaperToFix")}</span>{" "}
             {t("heroLine4")}
           </h1>
-          <p className="pl-lede max-w-[560px] text-ink-muted">{t("heroSubLine1")}</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <p className="pl-lede pl-rise max-w-[560px] text-ink-muted" style={{ animationDelay: "120ms" }}>
+            {t("heroSubLine1")}
+          </p>
+          <div className="pl-rise flex flex-wrap justify-center gap-3" style={{ animationDelay: "180ms" }}>
             <Button size="lg" asChild>
               <Link href="/talk">
                 {t("heroCtaPrimary")} <ArrowRight className="size-4" />
@@ -74,6 +79,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Button size="lg" variant="outline" asChild>
               <Link href="#guarantee">{t("heroCtaSecondary")}</Link>
             </Button>
+          </div>
+
+          {/* A small, honest piece of "software": what a diagnosis looks like */}
+          <div className="pl-ticket pl-rise mt-4 w-full max-w-[560px]" style={{ animationDelay: "260ms" }}>
+            <div className="pl-ticket-bar">
+              <i /> <i /> <i />
+              <span className="ml-2">{t("ticketTitle")}</span>
+            </div>
+            <dl>
+              <div className="pl-ticket-row">
+                <dt>{t("ticketDiagnosisLabel")}</dt>
+                <dd>{t("ticketDiagnosis")}</dd>
+              </div>
+              <div className="pl-ticket-row">
+                <dt>{t("ticketRxLabel")}</dt>
+                <dd>{t("ticketRx")}</dd>
+              </div>
+              <div className="pl-ticket-row">
+                <dt>{t("ticketSideLabel")}</dt>
+                <dd>{t("ticketSide")}</dd>
+              </div>
+              <div className="pl-ticket-row">
+                <dt>{t("ticketResultLabel")}</dt>
+                <dd className="font-semibold text-pickle">{t("ticketResult")}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -121,9 +152,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {whyNow.map((item, i) => (
             <div
               key={item.title}
-              className="flex flex-col gap-3 rounded-xl border border-border bg-white p-6"
+              className="flex flex-col gap-3 pl-card p-6"
             >
-              <Eyebrow tone="muted">{String(i + 1).padStart(2, "0")}</Eyebrow>
+              <span className="pl-figure text-[1.75rem] font-semibold leading-none text-pickle">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="pl-h3">{item.title}</h3>
               <p className="text-[15px] leading-normal text-ink-muted">{item.text}</p>
             </div>
@@ -174,7 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {actuallyDo.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col gap-3 rounded-xl bg-lime-soft p-6"
+              className="flex flex-col gap-3 pl-card-lime p-6"
             >
               <h3 className="pl-h3">{item.title}</h3>
               <p className="text-[15px] leading-normal text-ink-muted">{item.text}</p>
@@ -202,7 +233,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             return (
               <div
                 key={study.slug}
-                className="flex flex-col gap-4 rounded-xl border border-border bg-white p-6"
+                className="flex flex-col gap-4 pl-card p-6"
               >
                 <Eyebrow tone="muted">
                   {study.meta.client || study.meta.industry}
@@ -244,7 +275,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {risks.map((risk) => (
             <div
               key={risk.title}
-              className="flex flex-col items-start gap-3 rounded-xl border border-border bg-white p-6"
+              className="flex flex-col items-start gap-3 pl-card p-6"
             >
               <Stamp>{t("riskStamp")}</Stamp>
               <h3 className="pl-h3">{risk.title}</h3>

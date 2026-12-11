@@ -44,7 +44,7 @@ export default async function LearnPage({
               {reports.map((report) => (
                 <article
                   key={report.slug}
-                  className="flex flex-col gap-3 rounded-xl border border-border bg-white p-6"
+                  className="flex flex-col gap-3 pl-card p-6"
                 >
                   <Eyebrow tone="muted">
                     {new Date(report.meta.date).toLocaleDateString(

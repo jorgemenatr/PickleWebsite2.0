@@ -51,7 +51,7 @@ export default async function WhoWeWorkWithPage({ params }: { params: Promise<{ 
         <H2>{t("valuesHeading")}</H2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {values.map((v) => (
-            <div key={v.title} className="rounded-xl border border-border bg-white p-6">
+            <div key={v.title} className="pl-card p-6">
               <h3 className="pl-h3">{v.title}</h3>
               <p className="mt-2 text-[15px] leading-normal text-ink-muted">{v.text}</p>
             </div>
