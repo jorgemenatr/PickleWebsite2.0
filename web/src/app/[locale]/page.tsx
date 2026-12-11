@@ -283,17 +283,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link
                 key={study.slug}
                 href={`/proof/${study.slug}`}
-                className={`group flex flex-col gap-4 rounded-2xl border-[1.5px] p-7 shadow-[6px_6px_0_rgb(var(--shadow-color)/0.16)] transition-transform duration-[var(--dur-base)] hover:-translate-x-0.5 hover:-translate-y-0.5 ${bentoTones[i] ?? bentoTones[2]}`}
+                className={`group flex flex-col gap-4 rounded-2xl border-[1.5px] shadow-[6px_6px_0_rgb(var(--shadow-color)/0.16)] ${big ? "min-h-[34rem] p-8 lg:min-h-0 lg:p-7" : "p-6 lg:p-7"} transition-transform duration-[var(--dur-base)] hover:-translate-x-0.5 hover:-translate-y-0.5 ${bentoTones[i] ?? bentoTones[2]}`}
               >
                 <Eyebrow tone="inverse" className={big ? "text-lime-bright" : "text-pickle-deep/80"}>
                   {study.meta.client || study.meta.industry}
                 </Eyebrow>
-                <h3 className={`font-display font-extrabold leading-[1.02] tracking-[-0.03em] ${big ? "text-[clamp(1.75rem,1rem+2vw,2.75rem)]" : "text-[1.5rem]"}`}>
+                <h3 className={`font-display font-extrabold leading-[1.02] tracking-[-0.03em] ${big ? "text-[clamp(2.25rem,1.2rem+2vw,2.75rem)]" : "text-[1.35rem] lg:text-[1.5rem]"}`}>
                   {study.meta.title}
                 </h3>
                 {headline ? (
                   <div className="mt-auto grid gap-1">
-                    <span className={`pl-figure font-semibold leading-none ${big ? "text-[clamp(3.5rem,2rem+5vw,6.5rem)] text-lime-bright" : "text-5xl"}`}>
+                    <span className={`pl-figure font-semibold leading-none ${big ? "text-[clamp(5.5rem,2rem+5vw,6.5rem)] text-lime-bright" : "text-4xl lg:text-5xl"}`}>
                       {headline.value}
                     </span>
                     <span className={`font-condensed text-sm font-semibold uppercase tracking-[0.06em] ${big ? "text-white/80" : "opacity-70"}`}>
