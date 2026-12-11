@@ -1,0 +1,10 @@
+# Netlify preview config for the redesign sandbox only.
+# Production is built by AWS Amplify (web/amplify.yml); do not port this file
+# into the PickleLlama-Studio repository.
+[build]
+  base = "web"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
